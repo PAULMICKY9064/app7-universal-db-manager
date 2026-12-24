@@ -1,5 +1,5 @@
 import sqlite3
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from urllib.parse import quote_plus
 import os
 
@@ -62,6 +62,11 @@ class DatabaseManager:
         else:
             url = f"mysql+mysqlconnector://{user}:{password}@{host}:{port}/{database}"
         return create_engine(url)
+
+    def execute_change(self, engine, sql):
+        """Run a confirmed change statement against a SQLAlchemy 2 engine."""
+        with engine.begin() as conn:
+            conn.execute(text(sql))
 
     def log_action(self, profile, action, details):
         conn = sqlite3.connect(LOCAL_DB)
