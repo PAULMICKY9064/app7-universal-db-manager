@@ -64,8 +64,7 @@ if selected:
             confirm = st.checkbox("I have backed up and reviewed this change")
             if st.button("Execute Change") and change_sql and confirm:
                 try:
-                    with engine.begin() as conn:
-                        conn.execute(change_sql)
+                    db.execute_change(engine, change_sql)
                     db.log_action(selected, "EXECUTE", change_sql)
                     st.success("Change applied and logged")
                 except Exception as e:
