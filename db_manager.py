@@ -63,6 +63,16 @@ class DatabaseManager:
             url = f"mysql+mysqlconnector://{user}:{password}@{host}:{port}/{database}"
         return create_engine(url)
 
+    def execute_change(self, engine, sql):
+        """Run a confirmed change statement.
+
+        SQLAlchemy 2 rejects raw SQL strings in Connection.execute().
+        exec_driver_sql sends the statement to the driver unchanged, so
+        user SQL that contains colons is not treated as bind parameters.
+        """
+        with engine.begin() as conn:
+            conn.exec_driver_sql(sql)
+
     def log_action(self, profile, action, details):
         conn = sqlite3.connect(LOCAL_DB)
         conn.execute(
