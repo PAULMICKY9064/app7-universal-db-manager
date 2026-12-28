@@ -63,6 +63,10 @@ class DatabaseManager:
             url = f"mysql+mysqlconnector://{user}:{password}@{host}:{port}/{database}"
         return create_engine(url)
 
+    def execute_change(self, engine, sql):
+        with engine.begin() as conn:
+            conn.exec_driver_sql(sql)
+
     def log_action(self, profile, action, details):
         conn = sqlite3.connect(LOCAL_DB)
         conn.execute(
